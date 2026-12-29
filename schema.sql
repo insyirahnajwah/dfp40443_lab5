@@ -1,0 +1,52 @@
+-- MK05: Lab Equipment Loan System
+-- Database Schema
+
+CREATE DATABASE IF NOT EXISTS lab_loan
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE lab_loan;
+
+-- Table 1: Categories
+CREATE TABLE categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+-- Table 2: Equipment
+CREATE TABLE equipment (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    category_id INT NOT NULL,
+    code VARCHAR(20) NOT NULL UNIQUE,
+    name VARCHAR(100) NOT NULL,
+    quantity INT NOT NULL DEFAULT 0 CHECK (quantity >= 0),
+
+    FOREIGN KEY (category_id)
+    REFERENCES categories(id)
+    ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- Table 3: Loans
+CREATE TABLE loans (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    borrower_name VARCHAR(100) NOT NULL,
+    loan_date DATE NOT NULL,
+    returned_at DATETIME NULL
+) ENGINE=InnoDB;
+
+-- Table 4: Loan Items
+CREATE TABLE loan_items (
+    loan_id INT NOT NULL,
+    equipment_id INT NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
+
+    PRIMARY KEY (loan_id, equipment_id),
+
+    FOREIGN KEY (loan_id)
+    REFERENCES loans(id)
+    ON DELETE CASCADE,
+
+    FOREIGN KEY (equipment_id)
+    REFERENCES equipment(id)
+    ON DELETE RESTRICT
+) ENGINE=InnoDB;
