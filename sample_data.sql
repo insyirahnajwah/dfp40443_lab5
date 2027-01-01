@@ -9,22 +9,25 @@ INSERT INTO categories (name) VALUES
 
 -- Equipment
 INSERT INTO equipment (category_id, code, name, quantity) VALUES
-(1, 'NET001', 'Router', 5),
-(1, 'NET002', 'Network Switch', 4),
-(2, 'ELE001', 'Multimeter', 10),
-(2, 'ELE002', 'Power Supply', 6),
-(3, 'MUL001', 'Projector', 3),
-(3, 'MUL002', 'Speaker', 5),
-(4, 'FUR001', 'Computer Chair', 10);
+(1, 'NET-01', 'Penguji kabel RJ45', 6),
+(1, 'NET-02', 'Suis 8 port', 4),
+(1, 'NET-03', 'Penghala tanpa wayar', 3),
+(2, 'ELE-01', 'Arduino Uno', 12),
+(2, 'ELE-02', 'Multimeter digital', 8),
+(2, 'ELE-03', 'Raspberry Pi 4', 2),
+(3, 'MUL-01', 'Kamera DSLR', 2),
+(3, 'MUL-02', 'Mikrofon USB', 5);
 
 -- Loans
 INSERT INTO loans (borrower_name, loan_date, returned_at) VALUES
-('Ali Ahmad', '2026-12-01', NULL),
-('Siti Aminah', '2026-12-02', NULL);
+('Aina', '2026-12-01', '2026-12-03 10:00:00'),
+('Badrul', '2026-12-08', NULL),
+('Chong', '2026-12-10', NULL);
 
 -- Loan Items
 INSERT INTO loan_items (loan_id, equipment_id, quantity) VALUES
-(1, 1, 1),
-(1, 3, 2),
-(2, 5, 1),
-(2, 7, 2);
+(1, 4, 2),
+(1, 5, 1),
+(2, 1, 1),
+(2, 2, 1),
+(3, 4, 3);
